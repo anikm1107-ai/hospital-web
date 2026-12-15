@@ -1,27 +1,21 @@
-# Hospital Web
 
-**Full-stack hospital management and patient–doctor connection platform**
+Hospital Web
+Full-stack hospital management and patient–doctor connection platform
 
-## The problem
+The problem
 
 Patients often struggle to navigate fragmented hospital systems—waiting in long queues just to check doctor availability, book consultations, locate diagnostic tests, or order prescribed medicines. Meanwhile, doctors and hospital administrators lack a unified, real-time workspace to manage schedules, track appointments, and coordinate care across departments.
-
 Disjointed manual records and slow communication create bottlenecks for both patients seeking timely treatment and healthcare staff trying to deliver it.
-
 Hospital Web changes that.
 
-## Our solution
+Our solution
 
 Hospital Web brings patients, doctors, and hospital administrators into one connected platform. Patients can discover specialists, book appointments, access diagnostic services, and manage pharmacy needs from anywhere, while doctors and admins manage schedules, consultations, and hospital workflows seamlessly.
-
 The platform is designed to:
-- Connect patients directly with doctors based on their medical requirements and availability.
-- Streamline access to doctor consultations, diagnostic services, and pharmacy workflows.
-- Provide dedicated, role-protected dashboards for patients, doctors, and administrators.
-- Secure user accounts with OTP verification, authentication, and password recovery.
-
-**The platform supports care coordination; final clinical decisions remain with healthcare professionals.**
-
+• Connect patients directly with doctors based on their medical requirements and availability.
+• Streamline access to doctor consultations, diagnostic services, and pharmacy workflows.
+• Provide dedicated, role-protected dashboards for patients, doctors, and administrators.
+• Secure user accounts with OTP verification, authentication, and password recovery.
 ## Architecture
 
 ```mermaid
@@ -37,6 +31,16 @@ flowchart TD
     API -->|Validated response| FE
     DB --> ADMIN[Admin route protection]
     ADMIN --> API
+```
+Main components
+Component	Responsibility
+Frontend (React + Vite)	Landing page, role-based login/registration, and dedicated Patient, Doctor, and Admin dashboards
+Express Backend (Node.js)	Secure REST API endpoints, authentication middleware, OTP generation, and business logic
+Database	Store user profiles, roles, doctor schedules, appointments, and hospital service records
+OTP & Auth Service	Account verification, secure sign-in, password reset flows, and admin route protection
+The browser communicates strictly with our Express backend APIs for authentication, OTP verification, and hospital service operations.
+
+Current codebase structure
 
 
 Frontend (src/)
@@ -75,20 +79,3 @@ The first working MVP should demonstrate one complete flow:
 3. The frontend sends the request to the Express backend.
 4. The backend validates the input, updates the database, and returns a validated response.
 5. The patient sees confirmation in their dashboard, and the doctor or admin sees the request in their respective portal.
-
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
