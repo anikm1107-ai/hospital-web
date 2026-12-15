@@ -33,13 +33,20 @@ flowchart TD
     DB --> ADMIN[Admin route protection]
     ADMIN --> API
 ```
+
 Main components
+
+
 Component	Responsibility
-Frontend (React + Vite)	Landing page, role-based login/registration, and dedicated Patient, Doctor, and Admin dashboards
-Express Backend (Node.js)	Secure REST API endpoints, authentication middleware, OTP generation, and business logic
-Database	Store user profiles, roles, doctor schedules, appointments, and hospital service records
-OTP & Auth Service	Account verification, secure sign-in, password reset flows, and admin route protection
-The browser communicates strictly with our Express backend APIs for authentication, OTP verification, and hospital service operations.
+Frontend (React + Vite)
+	Landing page, role-based login/registration, and dedicated Patient, Doctor, and Admin dashboards
+Express Backend (Node.js)
+	Secure REST API endpoints, authentication middleware, OTP generation, and business logic
+Database
+	Store user profiles, roles, doctor schedules, appointments, and hospital service records
+OTP & Auth Service
+	Account verification, secure sign-in, password reset flows, and admin route protection
+
 
 Current codebase structure
 
