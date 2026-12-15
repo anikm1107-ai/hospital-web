@@ -1,3 +1,29 @@
+Hospital Web — Hospital Management System
+
+A full-stack web application designed for hospital management that connects doctors, patients, and administrators in one unified platform.
+
+Features
+
+• Patient Portal: Book doctor appointments, access pharmacy services, and view diagnostic services.
+• Doctor Dashboard: Manage patient consultations, appointments, and schedules.
+• Admin Panel: Oversee users, doctors, and hospital operations with role-based route protection.
+• Authentication & Security: Secure login, registration, password recovery, and OTP verification.
+
+Tech Stack
+
+• Frontend: React, Vite, CSS
+• Backend: Node.js, Express, REST APIs
+
+Project Structure
+
+Show Code
+Download diagram SVG
+
+Getting Started
+
+
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
